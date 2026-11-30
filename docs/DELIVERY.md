@@ -26,8 +26,9 @@ from the saved records. The training code is a research snapshot: a complete ret
 external covariates and the preparation/qualification work described in [REPRODUCE.md](REPRODUCE.md). No full retraining was
 run during this delivery review, and the saved result was not changed.
 
-## Resume review
+## Separate from DSC10
 
-The resume is maintained separately from this repository. A one-page Sub-Tenth replacement was prepared for review; the
-choice to replace the existing retail-forecasting entry is pending. No resume files or personal contact details are included
-here.
+Sub-Tenth is the original Rossmann forecasting project, separate from the DSC10 course submission. It has its own repository,
+story, experiment records and media. Its RMSPE scores and forecast dates are not interchangeable with the course's RMSLE results.
+
+No resume files or personal contact details are included in this repository.

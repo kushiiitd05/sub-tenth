@@ -36,6 +36,10 @@ That led me to the original competition: predict daily sales for each store up t
 private score was **0.10021**. I started this project to see how close I could get. Along the way, the winner's interview and
 write-up, research papers, forum threads and open-source projects [gave me ideas to test](docs/REFERENCES.md).
 
+**This is a separate project from DSC10.** Sub-Tenth follows the original Rossmann competition: 48-day forecasts for
+1 Aug–17 Sep 2015, scored by RMSPE. The course project forecasts 42 days in June–July and uses RMSLE. Their model packages,
+evaluation periods and reported scores are separate; the two metrics cannot be compared numerically.
+
 ### First try: 0.12178
 My first entry blended LightGBM with TabPFN-TS, a pretrained forecasting model. Its private score was **0.12178**, about 22%
 higher (worse) than the winning score. Four changes made the difference.
