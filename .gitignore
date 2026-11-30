@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+pipeline/data/
+pipeline/external/
+brag-output*/
+*.pkl
+.venv/
