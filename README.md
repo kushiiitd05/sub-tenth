@@ -21,6 +21,8 @@
 > which nobody could have known six weeks ahead. The 2015 competitors also worked to a deadline without 11 more years of
 > published ideas, including the winner's write-up. This isn't an official win or rank, and I don't claim a record.
 
+<p align="center"><a href="assets/sub-tenth.mp4"><img src="assets/video-cover.jpg" alt="Watch the 23-second Sub-Tenth video" width="640"></a><br><sub>▶ Watch the 23-second video</sub></p>
+
 ## The story
 
 **[Where it began](#how-i-got-here) · [Four breakthroughs](#1-train-the-way-you-forecast-011544) · [When progress stopped](#then-progress-stopped) · [Below a tenth](#below-a-tenth-009983) · [What I read](docs/REFERENCES.md)**
