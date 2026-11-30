@@ -1,0 +1,14 @@
+{
+  "ref": "59122336",
+  "status": "COMPLETE",
+  "submitted_at_utc": "2026-11-29 20:57:55.753000",
+  "public": 0.09148,
+  "private": 0.09983,
+  "historic_private_winner": 0.10021,
+  "absolute_margin_vs_historic_winner": 0.00038,
+  "candidate_sha256": "cc30a2f7d119d8028270dc3f4b508532fc05ca0fca1f1fa8b33945abbed8cdde",
+  "post_deadline_unranked": true,
+  "weather": "Realised hindsight; not an operational forecast",
+  "comparison_scope": "Historical 2015 private winning score, not a verified current global record",
+  "submission_entries": 7
+}
