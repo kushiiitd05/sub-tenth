@@ -14,6 +14,11 @@ changes before you can use them elsewhere. I haven't tested a full rebuild from 
 4. **For validation, keep only sales, weather and Trends rows up to 13 Jun 2015.** The code stops if it finds later sales. Final
    training uses a separate folder with the full data, so keep the two apart.
 
+For final training, the separate data folder also needs Kaggle's **`test.csv`**. The final code expects `data/train.csv`,
+`data/test.csv` and `data/store.csv` under its selected root, with full state and weather inputs under `external/`.
+The training sales end on **31 Jul 2015**; the actual forecast dates are **1 Aug–17 Sep 2015**. Do not replace the validation
+copy's truncated training data with this full-data copy.
+
 ## 2. Install the packages
 Use Python 3.12 and run `pip install -r requirements.txt`. For the networks, install PyTorch with CUDA. XGBoost is used in
 rounds 6 and 13. TabM needs `tabm` 0.0.3 and `rtdl_num_embeddings` 0.0.12.
@@ -37,3 +42,7 @@ new features change.
 `final_blend.py nn` trains the final networks. `final_round12.py` has three steps: `prepare`, `fit` and `blend`. They expect the
 saved files and audit certificate from the original run. `make_bundle.py` and `prepare_final_inputs.py` show how its inputs were
 prepared, and they also need changes for your setup. **None of these scripts submits to Kaggle.**
+
+The snapshot does not distribute the original preparation matrices, trained weights, forecast files or qualification
+certificates. Its standard-library claim checks run as-is; a fresh training reproduction still requires the setup work above.
+The broken-out dataset and provenance requirements should be satisfied rather than bypassing the original checks.

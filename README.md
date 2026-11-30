@@ -3,7 +3,7 @@
 <p align="center"><b>From 0.12178 to 0.09983 on Rossmann Store Sales: below 0.10, and below the 2015 winning score.</b></p>
 
 <p align="center">
-  <a href="../../actions"><img alt="Claim checks" src="../../actions/workflows/verify.yml/badge.svg"></a>
+  <a href="https://github.com/kushiiitd05/sub-tenth/actions"><img alt="Claim checks" src="https://github.com/kushiiitd05/sub-tenth/actions/workflows/verify.yml/badge.svg"></a>
   <img alt="Private RMSPE 0.09983" src="https://img.shields.io/badge/private%20RMSPE-0.09983-1B36C4">
   <img alt="2015 winning score 0.10021" src="https://img.shields.io/badge/2015%20winning%20score-0.10021-4A515E">
   <img alt="Late and unranked" src="https://img.shields.io/badge/late-unranked-C77800">
@@ -35,6 +35,10 @@ Store Sales** data from Kaggle's 2015 competition: 1,115 stores, with the same 1
 That led me to the original competition: predict daily sales for each store up to 48 days ahead, scored by RMSPE. The winning
 private score was **0.10021**. I started this project to see how close I could get. Along the way, the winner's interview and
 write-up, research papers, forum threads and open-source projects [gave me ideas to test](docs/REFERENCES.md).
+
+**This is a separate project from DSC10.** Sub-Tenth follows the original Rossmann competition: 48-day forecasts for
+1 Aug–17 Sep 2015, scored by RMSPE. The course project forecasts 42 days in June–July and uses RMSLE. Their model packages,
+evaluation periods and reported scores are separate; the two metrics cannot be compared numerically.
 
 ### First try: 0.12178
 My first entry blended LightGBM with TabPFN-TS, a pretrained forecasting model. Its private score was **0.12178**, about 22%
@@ -137,6 +141,8 @@ checks after every push. To retrain the models, see **[docs/REPRODUCE.md](docs/R
 | `docs/` | Experiment log, reading list and retraining guide |
 | `verify.py`, `tests/` | Checks for the claims and records |
 | `tools/make_chart.py` | Draws all three charts from the saved records |
+| `assets/sub-tenth.mp4`, `docs/SHARE_COPY.md` | The 23-second video and draft share text |
+| `docs/DELIVERY.md` | Completed deliverables, verification results and the reproduction boundary |
 
 Kaggle's data, trained models and forecast files aren't included.
 
