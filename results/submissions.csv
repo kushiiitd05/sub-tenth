@@ -1,0 +1,8 @@
+ref,submitted_utc,public_rmspe,private_rmspe,change
+59083803,2026-11-29 04:12,0.10095,0.12178,First blend: LightGBM + TabPFN-TS
+59091706,2026-11-29 07:40,0.10361,0.11544,Features built at each forecast origin
+59092488,2026-11-29 08:01,0.09696,0.11149,"Sales history, ridge forecasts and weather"
+59092959,2026-11-29 08:14,0.09696,0.11149,Same file as the previous entry
+59100826,2026-11-29 11:39,0.09624,0.10751,More forecast origins for training
+59114287,2026-11-29 17:06,0.09292,0.10225,30% embedding networks added
+59122336,2026-11-29 20:57,0.09148,0.09983,135 features in all six LightGBM models
