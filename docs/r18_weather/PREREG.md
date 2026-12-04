@@ -129,3 +129,32 @@ and the SH rows of the early windows; that expectation is not a decision rule.
 
 At most 16 threads of my own (2 processes x 8). No GPU. Nothing is submitted to Kaggle. Nothing under `rossmann_v2/` is
 modified. No git push.
+
+## Appendix (entries added after scoring; nothing above changes)
+
+- 2026-12-05 04:35 IST (R18w scored). The fits ran 03:55-04:30: 36 members, 2 processes x 8 threads, 71-133 s each.
+  Scored with `code/score18.py r18w --base r17` (`results/score18_r18w_vsr17.json`, `logs/score_r18w_vs_r17.log`).
+  **Primary rule (LH): FAIL. Checks 1, 2 and 5 fail; 3 and 4 pass.**
+  - **LH, R18w vs the R17 blend:** window mean clean gain +0.00016, SD 0.00058, t_win 0.69 (needs > 2); threshold
+    0.000704 (diagnostic SE-threshold 0.000390: also missed). Windows: -0.00022 (2014-06-13) / +0.00006 (2014-07-31) /
+    +0.00049 (2014-09-17) / +0.00003 (2015-01-20) / +0.00113 (2015-03-09) / -0.00051 (2015-04-26); 4 of 6 positive.
+    All-store +0.00006 (passes). Near-closure pooled -0.00459 on 545 rows (R17 baseline RMSPE 0.4672, arm 0.4718):
+    fails the -0.0005 guard (these rows are very noisy; the bootstrap does not decide).
+  - **Raw:** window mean +0.00029, t_win 0.85, 3 of 6 positive; same three checks fail.
+  - **Continuity view, R18w vs the round-12 blend (LH):** +0.00194, t_win 4.55 (R17 itself: +0.00177), i.e. the
+    weather change adds +0.00016 on top of R17, which is inside the null's noise (null SD 0.00027).
+  - **LightGBM alone** (clean RMSPE mean, no nets): R17 0.098418, R18w 0.098199 (-0.00022; better in 3 of 6 windows, with
+    2015-03-09 -0.0023 and 2014-06-13 +0.0008 / 2015-04-26 +0.0006 worse). The nets (30% of the blend, fed no weather)
+    dilute it.
+  - **Subsets (LH, pooled clean, vs R17):** BTS (Assortment c) -0.00146, SH BTS -0.00433, non-c BTS +0.00008, payday
+    -0.00061, first business day +0.00220.
+  - **State groups (LH, pooled clean gain vs R17; reseed-null gain vs round-12 in brackets):** NW -0.00002 [-0.00012], BY
+    +0.00093 [-0.00024], SH +0.00000 [-0.00040], HE +0.00021 [-0.00019], BW +0.00039 [-0.00017], RP +0.00013 [-0.00012],
+    HH -0.00025 [+0.00006], HB,NI +0.00026 [-0.00029]. BY has clean rows in only 4 of the 6 windows (none in the two
+    summer ones); its per-window gains are -0.0007 / +0.0022 / +0.0017 / -0.0005 (2014-06-13, 2015-01-20, 2015-03-09,
+    2015-04-26). The Bayern/SH precipitation fix therefore shows at most a small BY effect, not a reliable one.
+- The pre-registered consequence of a FAIL applies: no final retrain and no candidate file. The instruction to also write
+  `candidate_W.csv` (back-to-school fix on top, `--lbd 1.0`) was conditional on a PASS and is therefore moot. Nothing was
+  submitted. `final/final18.py` (prepare / fit / blend incl. calfix / sanity) exists and its `prepare` step ran (the old
+  weather table, joined by the same code, reproduces the round-12 final matrix's weather columns exactly for all
+  1,989,705 training rows and 41,088 test rows; the DWD columns have no missing value); no model was fitted on it.
