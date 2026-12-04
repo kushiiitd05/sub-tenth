@@ -96,3 +96,21 @@ Shared server (128 cores, other users). At most 48 threads in total: two fit pro
 Nothing is submitted to Kaggle; nothing under `rossmann_v2/` is modified.
 
 ## Appendix (added after writing; does not change the rules)
+- 2026-12-04 17:48 — Reproducibility control: refit of `winner` seed 1, window 2014-06-13, 24 threads, matches the saved
+  round-12 prediction to max relative difference 4.4e-16 (RMSPE 0.1076392 both). No control refit is needed; arms are
+  compared with the saved baseline. Fit time 58 s for that member.
+- 2026-12-04 17:49 — R16a was scored (results/r16a.json) before this appendix entry; nothing above was changed.
+  An extra, non-deciding diagnostic is added to the scorer output from here on: a window-level t
+  (mean of the six per-window gains / (their SD / sqrt 6)), because the store x ISO-week bootstrap holds the six windows
+  fixed and does not include window-to-window variation. It does not change the decision rule.
+- 2026-12-04 18:27 — R16b and R16c scored (results/lgb_refurb_robust.json). A non-pre-registered diagnostic,
+  refurb members + R16a leave-one-window-out weight (results/lgb_refurb_DIAG_r16a.json), was also computed; it is
+  labelled DIAG and is not the pre-registered stack (the stack only takes arms that pass the primary rule).
+- 2026-12-04 18:47 — R16d scored (results/lgb_decay.json). Primary-rule outcome: only R16a passes, so the stack is R16a
+  alone (no combined retrain). Added now, diagnostic only (cannot pass or change any decision): a null control
+  `reseed` = the unchanged round-12 `winner` model refit with LightGBM seeds 7-12, scored by the same rule, to show how
+  far reseeding alone moves the clean-row bootstrap t and the near-closure rows.
+- 2026-12-04 19:12 — Reseed null scored (results/lgb_reseed_NULL.json): clean LH -0.00017, bootstrap t -7.7, window t
+  -1.6, near-closure -0.0019. Conclusion recorded here, rules unchanged: the store x ISO-week bootstrap SE does not
+  include LightGBM training-seed noise, so for retrained arms |t| > 2 can come from reseeding alone. Diagnostic
+  results/diag_r16a_on_other_members.json: the R16a weight rule applied to five independent LightGBM member sets.
