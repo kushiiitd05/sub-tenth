@@ -181,3 +181,29 @@ Shared server. At most 48 threads of my own (2 fit processes × 24). No GPU. Not
 under `rossmann_v2/` is modified (caches and the fit matrix are read only). No git push.
 
 ## Appendix (entries added after scoring; nothing above changes)
+- 2026-12-05 03:05 (R17 scored). The fits ran 02:38-03:05: 36 members, 24 threads × 2 processes. Scored with
+  `code/score17.py r17` (`results/score17_r17.json`, `logs/score_r17.log`). **Primary rule (LH): PASS on all five
+  checks.**
+  - **LH:**
+    - window mean clean gain +0.00177, SD 0.00107, t_win 4.06; all six windows improve
+      (+0.00177 / +0.00343 / +0.00083 / +0.00263 / +0.00090 / +0.00104);
+    - null threshold 0.00070;
+    - all-store +0.00214; near-closure +0.0737 (545 rows).
+  - **Raw:** +0.00161, t_win 2.85, 5 of 6 windows (2015-03-09 is -0.00034); all checks hold.
+  - **Row subsets (LH, pooled clean rows; reseed-null gain on the same rows in brackets):**
+    - BTS +0.0117 [+0.0002] (2014-07-31: +0.0124);
+    - SH BTS +0.0188 [+0.0001];
+    - non-c BTS +0.0042;
+    - payday +0.0159 [-0.0014], positive in all six windows;
+    - first business day +0.0008.
+- 2026-12-05 03:08. DIAGNOSTIC, not pre-registered, cannot change anything: `code/diag17.py`, an exact additive
+  decomposition of each window's LH clean gain by row group. Of the mean +0.00177:
+  - payday rows +0.00091; the model raises them by 3.7% in log terms relative to the baseline;
+  - BTS Assortment-c rows +0.00024 (all of it +0.00145 in 2014-07-31);
+  - remaining rows +0.00041; the null's remaining-row contribution ranges -0.0005..+0.0003 across windows;
+  - summer-start zone +0.00005; Sept Promo2 rows +0.00001; others about 0.
+- 2026-12-05 03:06. Final prepare done (`final/prepared/prepare17_manifest.json`).
+  - IsPromo2Month changed on 15,192 training rows and 1,547 test rows.
+  - The test has 8,997 rows 0-12 days after a summer end and 856 payday rows (Mon 31 Aug).
+  - Poison checks passed.
+  - The refurbishment counters for the shared origin 2015-04-26 are identical to the validation `extra16` table.
