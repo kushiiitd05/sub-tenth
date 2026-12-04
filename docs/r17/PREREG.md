@@ -207,3 +207,27 @@ under `rossmann_v2/` is modified (caches and the fit matrix are read only). No g
   - The test has 8,997 rows 0-12 days after a summer end and 856 payday rows (Mon 31 Aug).
   - Poison checks passed.
   - The refurbishment counters for the shared origin 2015-04-26 are identical to the validation `extra16` table.
+- 2026-12-05 03:12. Final retrain done: six seeds, 80-103 s each, 24 threads × 2 processes.
+  - Blend written as `final/candidate_B.csv`: 41,088 rows, closed rows 0, Id order equal to test.csv.
+    sha256 4f716320c4356fe99abc8a6bf78d6d928bc95899de5f908df1cc03804a889c7f.
+  - Variant written as `final/candidate_B_plus_calfix.csv`: apply_calendar_fix.py with `--lbd 1.0`.
+    sha256 158bd17d14dcf5fedd0dd0b5c81460dd4145b20e962e48e36999414836c930aa.
+  - Not submitted.
+  - The R17 columns take 0.96% of the total split gain; 0.47% is R17_BizDaysToMonthEnd.
+- 2026-12-05 03:13. Sanity checks (`final/sanity17.txt`):
+  - **Level.** Mean log(B / 0.09983 rebuild) over the 35,104 open rows is -0.00074 (sd 0.013). By date: -0.02 to
+    +0.018; Mon 31 Aug is +0.018.
+  - **Back-to-school (BTS).** In the test, B raises SH Assortment-c days 1-5 after the summer end only a little.
+    Measured as mean dev: 3.2 → 4.3 points, against 25.1 (2013 actual) and 16.0 (2014 actual). The calfix variant
+    brings it to 14.7.
+  - **Payday.** Chain level on Mon 31 Aug: 8.5 (0.09983) → 10.0 (B). Submission A has 17.2.
+- DIAGNOSTICS, not pre-registered, cannot change anything:
+  - **(i) The post-hoc BTS correction still adds on top of R17** (`code/diag17_calfix.py`, A's method, built from
+    the previous year only).
+    - 2014-07-31: baseline +0.00309; R17 raw +0.00209; R17 LH +0.00206.
+    - 2014-06-13 and 2014-09-17: about 0.
+    - So the in-model summer features capture only part of BTS.
+  - **(ii) A leave-one-window-out payday factor on top of R17 is about 1.03** and gains +0.00023 (5 of 6 windows).
+    On the baseline it is 1.065-1.075 and gains +0.00099. R17 still under-predicts every last business day
+    (-1% to -12% mean log error, against -4% to -15% for the baseline).
+  - It was not re-applied, as instructed.
