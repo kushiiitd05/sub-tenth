@@ -1,6 +1,6 @@
 # Round 17 pre-registration (sub-tenth, Rossmann): calendar signals inside LightGBM
 
-Written 2026-12-05 ~03:00 IST, before any R17 model was fitted.
+Written 2026-12-05 02:38 IST, before any R17 model was fitted.
 
 ## Status when this was written
 
