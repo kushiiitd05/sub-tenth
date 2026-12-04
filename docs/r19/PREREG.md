@@ -1,6 +1,6 @@
 # Round 19 pre-registration (sub-tenth, Rossmann): back-to-school (BTS) inside LightGBM
 
-Written 2026-12-05 04:25 IST, after the feature code and its poison tests passed and **before any R19 model was
+Written 2026-12-05 04:20 IST (committed 04:20:05; the first fit started 04:20:11), after the feature code and its poison tests passed and **before any R19 model was
 fitted or any R19 prediction was seen**.
 
 ## Why this round, and how much a PASS can mean
