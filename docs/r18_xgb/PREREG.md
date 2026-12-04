@@ -1,0 +1,169 @@
+# Round 18x pre-registration (sub-tenth, Rossmann): XGBoost as a second tree family on the R17 features
+
+Written 2026-12-05 03:50-04:00 IST. The 72 window fits (36 XGBoost + 36 reseed-null LightGBM) were launched at
+03:45:36 IST, because the arm is fully fixed by the brief (round-13 recipe, R17 rows and columns). **No R18 prediction
+file has been opened, read or scored when this file is committed.** The scorer only runs after the commit.
+
+## Status when this was written
+
+- `code/fit18.py check`: refitting R17 LightGBM seed 1 on window 2014-07-31 with this run's loader at 8 threads
+  reproduces the saved R17 member (max relative difference 4.4e-16). So the rows, the scored rows and the 146
+  columns are exactly R17's, and LightGBM gives the same result at 8 and 24 threads (`logs/check18.log`).
+- `code/fit18.py smoke`: a 20-round XGBoost and a 20-tree LightGBM run end to end. The numbers are not results
+  (`logs/smoke18.log`).
+- `code/score18.py selfcheck`: given R17's inputs (the round-12 baseline, R17 LightGBM 1-6 and r16's reseed null),
+  this scorer reproduces every decision number in `runs/subtenth_r17/results/score17_r17.json`. The maximum absolute
+  difference is 0. It also reproduces the R17 blend's clean mean of 0.095635. An arm identical to the baseline gains
+  exactly 0 (`logs/selfcheck18.log`).
+- Environment: `.venv`, made from `rossmann_v2/.venv/bin/python`.
+  - xgboost 2.1.4 was installed with `--no-deps`.
+  - numpy 2.5.5, pandas 3.1.1, lightgbm 4.7.0 and scipy are the rossmann_v2 packages, reached through a `.pth` file.
+    `--system-site-packages` would have exposed `/usr`'s packages, not the venv's.
+  - Round 13's xgboost version was not recorded (it ran on vinayak).
+
+**How much a PASS means.** All six windows have been used 24-33 times (R17 added one more use). XGBoost itself was scored on these same
+windows in round 13 (on the round-12 features):
+- alone, 3 members: 0.09908, against 0.10070 for six LightGBM members;
+- replacing three of the six LightGBM members gained +0.00085, which failed round 13's 0.0015 gate.
+
+So this is an in-sample confirmation of a known effect, not an independent test. The private leaderboard is the real
+test.
+
+## Data, windows, row sets
+
+Unchanged from rounds 16-17 (`../subtenth_r16/PREREG.md`, `../subtenth_r17/PREREG.md`):
+- the round-3 cutoff train.csv and realised weather;
+- six 48-day windows from origins 2014-06-13, **2014-07-31**, 2014-09-17, 2015-01-20, 2015-03-09, 2015-04-26;
+- frames from r16's `results/frames16.pkl`, with these row sets:
+  - Clean (test-like rows, without Carnival week and 3 Oct);
+  - All-store (all scored rows);
+  - Near-closure (545 pooled rows).
+
+## Baseline: the R17 blend (round 17 passed)
+
+- Trees: T = mean log1p of the six R17 LightGBM members, seeds 1-6, from `runs/subtenth_r17/preds/`.
+- Nets: N = mean log1p of the six round-7 `nn` window members (0.985 already inside).
+- Blend: `expm1(0.7*T + 0.3*N)`.
+- Clean RMSPE by window: 0.09832 / 0.09468 / 0.09454 / 0.09546 / 0.09935 / 0.09145; mean **0.095635**.
+
+## Arm R18x (one arm, no variants)
+
+**XGBoost members `x18`, seeds 1-6.** The round-13 recipe is unchanged: `round6.fit_xgb` as round 13 called it.
+- Objective: `reg:squarederror` on log(Sales), with no sample weights.
+- eta 0.02, max_depth 10, subsample 0.9, colsample_bytree 0.3.
+- `tree_method` hist, max_bin 256, QuantileDMatrix.
+- 5,000 rounds, no early stopping.
+- Prediction = exp(output) × 0.985, which is `round6.LOG_SCALE`, as in rounds 6 and 13.
+
+They use exactly R17's training rows and scored rows: `fit17.load_window`, so the 48-day blocks from origins offset
+0/16/32 days, and 1,050,634 training rows on 2014-07-31.
+
+**Columns.** All 146 R17 columns:
+- the 135, with IsPromo2Month fixed;
+- 7 calendar columns;
+- 4 refurbishment counters.
+
+They are passed as one float32 matrix, as round 13 did. So StateCode is its integer code and missing values are
+XGBoost-missing.
+
+**Weights (interpretation).** The brief says "R17 rows/weights". The 1/y² weights belong to the LightGBM
+`Sales/1e4` objective. Round 13's XGBoost family never used weights: its log target already approximates relative
+error. Adding 1/y² weights to a log objective would make it a different model from the one with the round-13
+evidence. So the XGBoost members keep round 13's unweighted log objective. The LightGBM members keep R17's 1/y².
+
+**Threads.** 8 threads per member, 3 processes. Round 13 used 32. XGBoost hist output can differ in the last bits
+across thread counts. This is not a design choice.
+
+**Tree part.** T = mean log1p over the 12 members (6 R17 LightGBM + 6 x18), so each family gets weight 1/2. This is
+fixed now.
+
+**Blend.** `expm1(0.7*T + 0.3*N)` with the same nets. No rescaling: the ×0.985 stays inside the XGBoost members.
+
+## Reseed null (fitted in this round)
+
+R17 LightGBM members with seeds 7-12: `fit17.fit_predict` unchanged, 8 threads, same rows and columns.
+
+- Null tree part: T = mean log1p over R17 LightGBM 1-12, so 12 LightGBM against the baseline's 6.
+- It is blended and scored exactly like the arm.
+
+This separates "twelve members instead of six" from "a different family".
+
+## Statistics (same as R17)
+
+- **Gain** on a window = baseline clean RMSPE − arm clean RMSPE (positive = better).
+- **Level-held (LH)**: arm × exp(c_w), with c_w = mean log(baseline) − mean log(arm) over that window's clean rows.
+  The same c_w is applied to the window's all-store, near-closure and subset rows.
+- **W** = mean of the six window gains. **SD** = their sample SD (ddof 1). **t_win** = W / (SD/√6).
+- **m0, s0** = mean and SD of the null's six window gains against the same R17 baseline, computed the same way (LH
+  for LH).
+
+## Decision rule (LH; all five must hold)
+
+1. W > 0 and t_win > 2.
+2. W ≥ |m0| + 2·s0.
+   - s0 is the SD of the null's six window gains, read literally (not SD/√6), as in R17.
+   - With m0 ≥ 0 this means the arm beats the null's mean by at least 2 null SDs. With m0 < 0 it is stricter.
+   - The SD/√6 version is reported as a diagnostic only.
+3. The 2014-07-31 window is not worse: its LH clean gain is > 0.
+4. All-store guard: the mean per-window all-store gain is ≥ −0.0005.
+5. Near-closure guard: the pooled near-closure gain (545 rows) is ≥ −0.0005.
+
+PASS = 1-5 all hold. A FAIL is a valid result: it stops the round, with no final retrain.
+
+**Reported, never deciding:**
+- the raw version of every check;
+- r16's store×ISO-week bootstrap t (known to be miscalibrated);
+- the number of windows improved;
+- the paired per-window difference "arm gain − null gain" (mean, t, windows positive);
+- clean RMSPE and mean log error of each tree set alone:
+  - LightGBM 1-6, LightGBM 7-12 and LightGBM 1-12;
+  - XGBoost 1-6, with and without the 0.985;
+  - LightGBM 6 + XGBoost 6;
+- the XGBoost level relative to LightGBM;
+- error correlations per window and their mean, on clean rows:
+  - log-error and relative-error correlation between LightGBM 1-6 and XGBoost 1-6;
+  - the same between LightGBM 1-6 and LightGBM 7-12, for scale;
+  - each family against the nets;
+  - the SD of the log difference between families;
+- the "XGBoost-only tree part" blend (0.7 × six XGBoost + 0.3 × nets) against the baseline, LH and raw;
+- R17's row subsets, per window and pooled, each with the null's gain on the same rows beside it:
+  - BTS (Assortment c, −1..12 days from the state's summer end), SH-only BTS and non-c BTS;
+  - payday (last business day) and first business day;
+  - BTS and payday also on all rows.
+
+## If R18x PASSES: final retrain (candidate X), in `final/`
+
+1. **Inputs.** No new preparation; R17's prepared full-data matrix is reused.
+   - `rossmann_v2/final12_20261130/prepared/fit_inputs.pkl.gz` (read only) plus
+     `runs/subtenth_r17/final/prepared/r17_extra.pkl.gz`, both sha256-checked against
+     `runs/subtenth_r17/final/prepared/prepare17_manifest.json`.
+   - Assembled with `final17.assemble`, in the 146-column order of the manifest.
+   - 1,989,705 rows, 48 origins, train_full to 2015-07-31 with the FULL weather.csv.
+   - The XGBoost target is log(Sales) = log(packed target × 1e4). A check confirms all targets are > 0.
+2. **Fit.** Six XGBoost members, seeds 1-6, with the round-13 recipe above.
+   - Predictions for the 41,088 test rows, × 0.985.
+   - 3 processes × 8 threads.
+3. **Blend.** T = mean log1p over the 6 R17 final LightGBM members (`runs/subtenth_r17/final/members/seed1-6_pred.npy`,
+   hash-checked against their manifests) and the 6 XGBoost members. N = mean log1p of the 6 unchanged final7 nets.
+   - Prediction = `expm1(0.7*T + 0.3*N)` on open rows, 0 on closed rows.
+   - This is `final/candidate_X_no_calfix.csv`.
+4. **Calendar fix.** `final/candidate_X.csv` = `runs/forensics/apply_calendar_fix.py candidate_X_no_calfix.csv
+   candidate_X.csv --lbd 1.0`, with its defaults otherwise: shrink 0.75, level-neutral by state, payday not
+   re-applied. This is exactly how Submission B was made from candidate_B.
+5. **Sanity checks (report only; nothing is tuned on them):**
+   - 41,088 rows, Id order = test.csv, closed rows = 0;
+   - the mean log level over open rows, and by date:
+     - candidate_X_no_calfix vs candidate_B;
+     - candidate_X vs Submission B (`candidate_B_plus_calfix.csv`);
+   - the XGBoost family level vs the LightGBM family on the test rows;
+   - the SH × Assortment-c back-to-school day pattern (R17 `sanity17.py` method);
+   - the payday (Mon 31 Aug 2015) chain level.
+
+   No rescaling is applied to candidate X.
+
+## Compute and rules
+
+- At most 24 threads in total: 3 processes × 8. No GPU (GPU 0 is in use by another agent).
+- Nothing is submitted to Kaggle. Nothing under `rossmann_v2/` is modified. No git push.
+
+## Appendix (entries added after scoring; nothing above changes)
