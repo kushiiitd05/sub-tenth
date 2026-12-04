@@ -1,6 +1,6 @@
 # Round 18x pre-registration (sub-tenth, Rossmann): XGBoost as a second tree family on the R17 features
 
-Written 2026-12-05 03:50-04:00 IST. The 72 window fits (36 XGBoost + 36 reseed-null LightGBM) were launched at
+Written 2026-12-05 03:46-03:49 IST (committed 03:49:44). The 72 window fits (36 XGBoost + 36 reseed-null LightGBM) were launched at
 03:45:36 IST, because the arm is fully fixed by the brief (round-13 recipe, R17 rows and columns). **No R18 prediction
 file has been opened, read or scored when this file is committed.** The scorer only runs after the commit.
 
