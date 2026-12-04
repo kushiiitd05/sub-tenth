@@ -152,3 +152,28 @@ CPU threads. Nothing is submitted to Kaggle. Nothing under `rossmann_v2/` is mod
 bytecode is written. No git push.
 
 ## Appendix (entries added after this point; nothing above changes)
+- 2026-12-05 04:40 (R18n scored). **Primary rule (LH): FAIL. Checks 1 and 2 fail; checks 3, 4 and 5 hold.** The round
+  stops here: no full-data retrain and no candidate C.
+  - **Fits.** 73 window fits ran 03:44-04:38 on GPU 0, 3 processes × 4 threads, about 100-130 s per net.
+  - **Scoring.** `code/score18.py score` → `results/score18.json`, `logs/score18.log`. The baseline reproduces the R17
+    blend (clean mean 0.095635).
+  - **LH:**
+    - per-window gains +0.00086 / +0.00108 / -0.00023 / -0.00005 / +0.00037 / +0.00043 (4 of 6 windows);
+    - W +0.00041, SD 0.00050, t_win 1.99 (check 1 fails, just below 2);
+    - null of the old nets with seeds 7-12: mean -0.00010, SD 0.00051, threshold 0.00113 (check 2 fails; the SE
+      version 0.00052 also fails);
+    - 2014-07-31 +0.00108 (check 3 holds); all-store +0.00047 (holds); near-closure +0.00075 (holds).
+  - **Raw:** W +0.00038, t_win 1.67; null threshold 0.00144. Not a pass either.
+  - **Row subsets (LH, pooled; null gain in brackets):**
+    - BTS +0.0043 [-0.0007]; SH BTS +0.0072 [-0.0019]; non-c BTS +0.0011;
+    - payday +0.0037 [+0.0000] (5 of 6 windows; 2014-09-17 is -0.0025);
+    - first business day -0.0001 [-0.0020].
+    The targeted rows move. The window means do not separate from seed noise.
+  - **Nets still sit low.** The R18n nets alone have a clean mean log bias of -0.040 / -0.054 / -0.035 / -0.043 /
+    -0.057 / -0.047, the same as the saved nets (-0.035..-0.054).
+  - **Reproducibility control.** Round-7 seed 1 retrained on 2014-06-13 equals the saved net exactly (max rel diff
+    0.0). GPU training is deterministic here, so the null is pure seed variance. That variance is large: 6-net
+    ensembles alone differ by up to 0.006 clean RMSPE per window between seed sets.
+  - **DIAGNOSTIC (not a pass route; cannot change the decision).** The leave-one-window-out net weight on R18n picks
+    w = 0.50-0.55 and gives LH +0.00094 (t_win 4.4) but raw +0.00029 (t 0.5); near-closure -0.0031. The same rule on
+    the saved nets gives LH +0.00015, and on the null nets +0.00002.
