@@ -167,3 +167,42 @@ PASS = 1-5 all hold. A FAIL is a valid result: it stops the round, with no final
 - Nothing is submitted to Kaggle. Nothing under `rossmann_v2/` is modified. No git push.
 
 ## Appendix (entries added after scoring; nothing above changes)
+- 2026-12-05 07:11 (R18x scored). The fits ran 03:45:36-07:10:40: 72 members, 3 processes x 8 threads.
+  - XGBoost took 528-1336 s per member, on 0.93M-1.73M rows.
+  - The null LightGBM took 63-90 s per member.
+  - Scored with `code/score18.py score` (`results/score18_r18x.json`, `logs/score18.log`).
+  - **Primary rule (LH): FAIL. Checks 1-4 hold; check 5 (near-closure guard) fails.**
+- **LH:**
+  - Window mean clean gain **+0.00094**, SD 0.00040, **t_win 5.82**. All six windows improve:
+    +0.00088 / +0.00039 / +0.00097 / +0.00103 / +0.00161 / +0.00078.
+  - Null (12 LGB vs 6 LGB): mean -0.00002, SD 0.00009, threshold 0.00019 (passed).
+  - 2014-07-31: +0.00039 (passed).
+  - All-store: +0.00228 (passed).
+  - **Near-closure (545 rows): -0.00559, below the -0.0005 guard: FAIL.** The bootstrap SE is 0.0061, so t = -0.91.
+- **Raw:** +0.00061, t_win 2.52, 6 of 6 windows; near-closure -0.00348, so check 5 also fails.
+  - The XGBoost family is 0.8-1.6% lower than LightGBM on clean rows: the 0.985 is inside it.
+  - So the raw arm sits 0.3-0.6% below the baseline.
+- **Paired arm minus null (diagnostic):** LH +0.00096, t 6.80, 6 of 6 windows.
+- **Alone, clean mean RMSPE (diagnostic):**
+  - LightGBM 1-6: 0.09842; LightGBM 7-12: 0.09860; LightGBM 1-12: 0.09844;
+  - **XGBoost 1-6: 0.09648** (0.09642 without the 0.985);
+  - LightGBM 6 + XGBoost 6: 0.09664.
+- **Log-error correlation, clean rows, mean over windows:**
+  - LightGBM vs XGBoost 0.9735, against 0.9968 for LightGBM 1-6 vs 7-12;
+  - each family vs the nets about 0.857.
+  - The SD of the log difference is 0.0215 between families, against 0.0075 between reseeds.
+- **XGBoost-only tree part** (0.7 × six XGBoost + 0.3 × nets; diagnostic): LH +0.00131, raw +0.00044.
+- **Row subsets (LH, pooled clean rows; null gain in brackets):**
+  - BTS +0.00001 [-0.00049];
+  - SH BTS -0.00075 [-0.00116];
+  - non-c BTS +0.00054;
+  - payday +0.00189 [-0.00011], positive in 3 of 6 windows;
+  - first business day +0.00120 [-0.00021].
+- DIAGNOSTIC, not pre-registered, cannot change anything: `code/diag18_near.py` (`logs/diag18_near.log`) gives the
+  RMSPE of each tree set alone on the 545 near-closure rows.
+  - LightGBM 1-6: 0.4680. LightGBM 7-12: 0.4789. XGBoost 1-6: 0.4788. Nets: 0.4786.
+  - Reseeding LightGBM alone moves these rows by 0.011. The 12-LGB null blend moves them by -0.0039, which would also
+    fail the -0.0005 guard.
+  - So this guard is far inside the seed noise of these 545 rows. Still, the rule was fixed in advance and R18x fails
+    it.
+  - **No final retrain was run.** No candidate_X was written.
