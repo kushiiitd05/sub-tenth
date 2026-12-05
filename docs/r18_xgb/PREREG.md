@@ -232,3 +232,15 @@ minus 0.0005. R18x: -0.00559 raw-LH vs null; on raw RMSPE 0.4707 (arm) vs 0.4711
 **Nothing is tuned:** no level change, no family-weight change, no XGB-replaces-LGB variant (diagnostic +0.00131 is ignored).
 Final XGB fit: `final18.py fit`, 6 processes x 8 threads (server load ~3 at launch; thread count only changes last bits).
 Submission is Kush's call; if submitted, D is reported whatever it scores.
+
+### Addendum D, results (2026-12-05 ~08:15)
+- **Wording correction to the revised-guard line above.** On raw RMSPE over the 545 near-closure rows: arm 0.4707, null
+  0.4711, baseline 0.4672. So arm gain −0.0035 ≥ null gain −0.0039 − 0.0005, and the guard passes.
+- **Diagnostic** (`code/diag18_bts2.py`, `logs/diag18_bts2.log`): with C's layer on both, R18x + layer vs R17 + layer is
+  +0.00037 on 2014-07-31 and +0.00127 on 2014-09-17. The null gives −0.00008 and +0.00004.
+- **Final fit:** 6 XGBoost members, 1477–1982 s each, at 6 processes × 8 threads. `final18.py blend` ran and its
+  candidate_B reproduction guard passed. Its `candidate_X.csv` uses the old calendar fix and is NOT a candidate.
+- **D** = `runs/assembly/out/D.csv` (spec `runs/assembly/spec_D.json`), sha256 0314183ba5d81259316d963d5910e643dc32ff3fd5ab312d2bec3ff1c26a8dcd.
+  - D vs C on test: mean log −0.0022, SD 0.0076.
+  - Two rows move more than 15%, both the last open day before a long closure (stores 703 and 879).
+  - Staged as `to_mac/subtenth_2026-12-05/optional_D_r17_xgb_bts2.csv`. Not submitted.

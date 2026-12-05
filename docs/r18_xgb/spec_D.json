@@ -1,0 +1,42 @@
+{
+ "name": "D",
+ "families": [
+  {
+   "name": "lgb_r17",
+   "weight": 0.35,
+   "files": [
+    "/home/manjot23309/kush_work/improve_2026-12-04/runs/subtenth_r17/final/members/seed1_pred.npy",
+    "/home/manjot23309/kush_work/improve_2026-12-04/runs/subtenth_r17/final/members/seed2_pred.npy",
+    "/home/manjot23309/kush_work/improve_2026-12-04/runs/subtenth_r17/final/members/seed3_pred.npy",
+    "/home/manjot23309/kush_work/improve_2026-12-04/runs/subtenth_r17/final/members/seed4_pred.npy",
+    "/home/manjot23309/kush_work/improve_2026-12-04/runs/subtenth_r17/final/members/seed5_pred.npy",
+    "/home/manjot23309/kush_work/improve_2026-12-04/runs/subtenth_r17/final/members/seed6_pred.npy"
+   ]
+  },
+  {
+   "name": "xgb_r18",
+   "weight": 0.35,
+   "files": [
+    "/home/manjot23309/kush_work/improve_2026-12-04/runs/subtenth_r18_xgb/final/members/xgb_seed1_pred.npy",
+    "/home/manjot23309/kush_work/improve_2026-12-04/runs/subtenth_r18_xgb/final/members/xgb_seed2_pred.npy",
+    "/home/manjot23309/kush_work/improve_2026-12-04/runs/subtenth_r18_xgb/final/members/xgb_seed3_pred.npy",
+    "/home/manjot23309/kush_work/improve_2026-12-04/runs/subtenth_r18_xgb/final/members/xgb_seed4_pred.npy",
+    "/home/manjot23309/kush_work/improve_2026-12-04/runs/subtenth_r18_xgb/final/members/xgb_seed5_pred.npy",
+    "/home/manjot23309/kush_work/improve_2026-12-04/runs/subtenth_r18_xgb/final/members/xgb_seed6_pred.npy"
+   ]
+  },
+  {
+   "name": "nets",
+   "weight": 0.3,
+   "files": [
+    "/home/manjot23309/kush_work/rossmann_v2/final7/out/nn1_pred.npy",
+    "/home/manjot23309/kush_work/rossmann_v2/final7/out/nn2_pred.npy",
+    "/home/manjot23309/kush_work/rossmann_v2/final7/out/nn3_pred.npy",
+    "/home/manjot23309/kush_work/rossmann_v2/final7/out/nn4_pred.npy",
+    "/home/manjot23309/kush_work/rossmann_v2/final7/out/nn5_pred.npy",
+    "/home/manjot23309/kush_work/rossmann_v2/final7/out/nn6_pred.npy"
+   ]
+  }
+ ],
+ "bts2": true
+}
