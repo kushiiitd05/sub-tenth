@@ -175,3 +175,85 @@ Extend `subtenth_r17/final/final17.py`:
   touched.
 
 ## Appendix (entries added after fitting; nothing above changes)
+- **2026-12-05 04:21-05:21. Validation fits.** 72 members (R19 and R19b, seeds 1-6, six windows), run as two
+  processes × 11 threads.
+  - The pre-registration said 2 × 12. The first launch (2 × 12) was killed after about 90 s, before any member had
+    finished or any prediction was written, and restarted at 2 × 11 to leave a thread for scoring.
+  - Fit times were 71-127 s.
+  - The R19 columns take 0.59% of split gain (R19b 0.60%): ClosedRunAfter 0.12%, FSD_Off 0.10%, FSD_Off_c 0.09%,
+    BTS_GroupDev 0.08%, OpenOnStateHoliday_prevNormal 0.07%, ClosedRunBefore 0.07%, BTS_Expected 0.06%,
+    BTS_StoreAmp 0.004%.
+- **2026-12-05 05:21. Scored** with `code/score19.py r19 r19b` (`results/score19_r19_r19b.json`,
+  `logs/score_r19_r19b.log`). The scorer was first checked on R17 against itself
+  (`logs/score_selfcheck_r17.log`: every gain 0; the null reproduces R17's numbers).
+  **Both arms QUALIFY on all nine checks.**
+
+  Clean RMSPE by window:
+
+  | Window | R17 | R17+v2 | R19 raw | R19 LH | R19+v2 | gain raw | gain LH | R19b raw | R19b+v2 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | 2014-06-13 | 0.09832 | 0.09832 | 0.09845 | 0.09824 | 0.09845 | -0.00013 | +0.00008 | 0.09855 | 0.09855 |
+  | **2014-07-31** | 0.09468 | 0.09035 | 0.09133 | 0.09161 | **0.09027** | +0.00335 | +0.00307 | 0.09142 | 0.09025 |
+  | 2014-09-17 | 0.09454 | 0.09457 | 0.09439 | 0.09454 | 0.09443 | +0.00015 | +0.00000 | 0.09435 | 0.09439 |
+  | 2015-01-20 | 0.09546 | 0.09546 | 0.09643 | 0.09586 | 0.09643 | -0.00097 | -0.00040 | 0.09633 | 0.09633 |
+  | 2015-03-09 | 0.09935 | 0.09935 | 0.09931 | 0.09928 | 0.09931 | +0.00004 | +0.00007 | 0.09904 | 0.09904 |
+  | 2015-04-26 | 0.09145 | 0.09145 | 0.09112 | 0.09111 | 0.09112 | +0.00033 | +0.00034 | 0.09122 | 0.09122 |
+
+  - **R19 (LH):** window mean +0.00053, SD 0.00127, t_win 1.02 (raw +0.00046, t_win 0.76). Below the null threshold
+    of 0.00070, which is reported only.
+    - G1: the other five windows' mean is +0.00002 and the worst is -0.00040.
+    - G2: all-store -0.00010; near-closure +0.00144 (545 rows).
+    - S1: 2014-07-31 raw +0.00335.
+    - B1: zone-c clean rows on 2014-07-31 gain +0.0128 raw and +0.0117 LH; the null on the same rows is -0.0003.
+      SH-c zone +0.0299; SH-c days 0..4 +0.058; rest-c zone +0.0035.
+    - C1: R19 + v2 0.09027 < R17 + v2 0.09035 (+0.00008). R19 alone, 0.09133, does NOT beat R17 + v2.
+  - **R19b (LH):** window mean +0.00055, t_win 1.10; other-five mean +0.00006; near-closure -0.00034;
+    2014-07-31 + v2 0.09025.
+  - **Choice: R19.** The two six-window LH means are within 0.00005 (0.00053 vs 0.00055).
+  - **Favoured file: `candidate_R19_bts2`.** The v2 layer on top of R19 gains +0.00106 raw on 2014-07-31 and costs
+    0.00004 on 2014-09-17.
+  - **BTS capture on 2014-07-31,** as mean dev at FSD 0..4, predicted / actual:
+
+    | | SH-c | rest-c |
+    |---|---|---|
+    | Actual | 13.8 | 4.3 |
+    | R17 | 3.8 (0.28) | 1.5 (0.35) |
+    | R19 | 9.6 (0.69) | 2.3 (0.52) |
+    | R19b | 0.67 | 0.54 |
+    | R17 + v2 | 13.8 (1.00) | 0.79 |
+    | R19 + v2 | 16.2 (1.18, overshoots) | 0.92 |
+
+  - **Other subsets (raw pooled; null in brackets):**
+    - payday -0.0009 [-0.0017];
+    - first business day -0.0003 [+0.0001];
+    - open-on-state-holiday rows +0.025 [+0.004] (355 rows);
+    - rows next to a closed run of ≥ 2 days +0.0004 [+0.0013].
+  - The store × week bootstrap t (miscalibrated, diagnostic) is 11.4.
+- **2026-12-05 05:22-05:38. Final retrain.** `final/final19.py`.
+  - prepare (run at 04:22, before scoring; it does not depend on any prediction): poison checks passed;
+    test zone rows 15,261; mean BTS_Expected for SH-c days 0..4 is 0.147.
+  - fit: R19, seeds 1-6, 143-177 s each, **22 threads** rather than 24, to leave headroom.
+  - blend; sanity.
+  - `final/candidate_R19.csv` sha256 0a4acd0cfe6a39e6725599761e531c1de075c4de5340278c3ed744b98218392d.
+  - `final/candidate_R19_bts2.csv` sha256 3181fb351fe281288730babcca88f44c3f9c743abe311cd9b0ecd65f9a487c94.
+  - Both files: 41,088 rows, Id order = test.csv, closed rows 0, open rows > 0. Not submitted.
+- **Sanity (`final/sanity19.txt`).**
+  - **Test SH-c mean dev over days 0..4:** actual 2013 21.6, 2014 16.6; B 3.4; B + calfix 12.5; R17 + v2 13.4;
+    **R19 7.4**; **R19 + v2 14.8**. In-model capture on the test (about 0.45 of 2014) is lower than on validation
+    (0.69).
+  - **Level vs candidate_B:** R19 +0.10%; R19 + v2 +0.45%; R17 + v2 +0.47%.
+  - **R19 + v2 vs R17 + v2:** mean |log diff| 0.63%; only 54 rows differ by more than 5%.
+  - **The 26 BY stores open on Sat 15 Aug 2015,** log(pred / median of their other Saturdays): R19 -2.2%;
+    B / B + calfix / R17 + v2 -16%.
+- **DIAGNOSTIC (after scoring, cannot change anything; `code/diag19_levels.py`, `logs/diag19_levels.log`).** R19's
+  2015-01-20 loss (raw -0.00097) is a near-uniform level drop of about 0.5% in every state. R17 already under-predicts
+  that window, so the drop hurts raw. It is not tied to any BTS row. A plausible but unproven cause is FSD_Off acting
+  as a season proxy (0.09-0.14% of split gain in the 2015 windows, where it has no BTS role).
+- **The comparison that matters, summarised.** R19 + v2 vs R17 + v2:
+
+  | | 2014-07-31 | six-window mean |
+  |---|---|---|
+  | raw | +0.00008 | -0.00009 |
+  | LH | +0.00009 | +0.00003 |
+
+  That is a tie within reseed noise (null SD 0.00027 per window). R19 alone vs R17 + v2: -0.00098 on 2014-07-31.
