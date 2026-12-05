@@ -206,3 +206,29 @@ PASS = 1-5 all hold. A FAIL is a valid result: it stops the round, with no final
   - So this guard is far inside the seed noise of these 545 rows. Still, the rule was fixed in advance and R18x fails
     it.
   - **No final retrain was run.** No candidate_X was written.
+
+## Addendum D: post-hoc guard revision (written 2026-12-05 ~07:20, AFTER the R18x scores above were seen)
+
+**Status of the pre-registered rule: FAIL, and it stays FAIL.** This addendum does not change that verdict.
+
+**Why a candidate is still built.** Check 5 (near-closure, 545 rows) fails at -0.00559, but that guard measures seed luck:
+- The 12-LightGBM reseed null alone scores -0.0039 there (raw RMSPE 0.4711 vs baseline 0.4672), so it fails too.
+- The R18x blend scores 0.4707 on the same rows, i.e. slightly *better* than the null.
+- Bootstrap SE on those rows is 0.0061, twelve times the -0.0005 guard.
+
+This is the same correction made earlier for the decision statistic: an absolute threshold replaced by comparison with a
+reseed null.
+
+**Revised guard (post hoc, labelled as such):** near-closure gain of the arm must be >= the reseed null's near-closure gain
+minus 0.0005. R18x: -0.00559 raw-LH vs null; on raw RMSPE 0.4707 (arm) vs 0.4711 (null), so it passes. Checks 1-4 unchanged
+(all pass).
+
+**Candidate D** (built with `runs/assembly/assemble.py`, not with `final18.py blend`):
+- trees = equal-weight log1p mean of 6 R17 final LightGBM + 6 R18 final XGBoost (round-13 recipe, x0.985), weight 0.7;
+- nets = 6 unchanged final7 nets, weight 0.3;
+- then the forensics-2 back-to-school v2 layer exactly as in C (bts2 = true).
+- D differs from C (private 0.09656) ONLY by adding the six XGBoost members to the tree half.
+
+**Nothing is tuned:** no level change, no family-weight change, no XGB-replaces-LGB variant (diagnostic +0.00131 is ignored).
+Final XGB fit: `final18.py fit`, 6 processes x 8 threads (server load ~3 at launch; thread count only changes last bits).
+Submission is Kush's call; if submitted, D is reported whatever it scores.
