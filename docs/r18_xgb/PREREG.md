@@ -244,3 +244,4 @@ Submission is Kush's call; if submitted, D is reported whatever it scores.
   - D vs C on test: mean log −0.0022, SD 0.0076.
   - Two rows move more than 15%, both the last open day before a long closure (stores 703 and 879).
   - Staged as `to_mac/subtenth_2026-12-05/optional_D_r17_xgb_bts2.csv`. Not submitted.
+- **Kaggle (5 Dec, submitted once from the Mac):** D public 0.08841, private **0.09571**; C was 0.09656.
