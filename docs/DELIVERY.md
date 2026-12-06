@@ -11,8 +11,8 @@ separate decision.
 | Experiment record | All 40 documented arms match their saved summaries; ten passed their stated rules. December rules and results: `docs/r16/` to `docs/r20_cat/` |
 | Three charts | `assets/journey.png`, `assets/experiments.png`, `assets/weather.png`; generated from saved records by `tools/make_chart.py` |
 | Sources | `docs/REFERENCES.md` credits the winner's write-up, entity embeddings, the network description and external data |
-| Video | `assets/sub-tenth.mp4`: 1920 × 1080, H.264/AAC, 30 fps, 23 seconds, 690 video frames |
-| Audio | Decoded mean volume −17.1 dBFS; peak −1.5 dBFS. No sample clipping detected |
+| Video | `assets/sub-tenth.mp4`: 1920 × 1080, H.264/AAC, 30 fps, 25 seconds, 750 video frames |
+| Audio | Decoded mean volume −16.6 dBFS; peak −1.5 dBFS. No sample clipping detected |
 | Poster | `assets/video-cover.jpg`; the settled final score and its comparison conditions are also shown in frame zero |
 | Share text | `docs/SHARE_COPY.md`; draft only |
 | Privacy review | No infrastructure identifiers or private machine paths found in tracked text; licence uses the public account name |
