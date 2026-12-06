@@ -1,0 +1,28 @@
+{
+ "round": 18,
+ "date": "2026-12-05",
+ "metric_note": "Gain = level-held drop in mean clean validation RMSPE against this round's baseline (positive = better). Full rules and results: docs/r18_weather / r18_nets / r18_xgb/PREREG.md.",
+ "results": {
+  "weather": {
+   "mean_gain": 0.0001638407073813903,
+   "PASS": false,
+   "used": false,
+   "window_t": 0.69,
+   "note": "State weather rebuilt from 505 official DWD stations"
+  },
+  "nets": {
+   "mean_gain": 0.0004099740791594734,
+   "PASS": false,
+   "used": false,
+   "window_t": 1.99,
+   "note": "Calendar inputs inside the networks; below the reseed-null threshold 0.00113"
+  },
+  "xgb": {
+   "mean_gain": 0.0009430089616541104,
+   "PASS": false,
+   "used": true,
+   "window_t": 5.82,
+   "note": "Failed only the near-closure guard (545 rows), which a plain reseed also fails; used in entry D after a guard revision written AFTER the validation scores were seen (docs/r18_xgb/PREREG.md, addendum D)"
+  }
+ }
+}

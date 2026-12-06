@@ -46,3 +46,9 @@ prepared, and they also need changes for your setup. **None of these scripts sub
 The snapshot does not distribute the original preparation matrices, trained weights, forecast files or qualification
 certificates. Its standard-library claim checks run as-is; a fresh training reproduction still requires the setup work above.
 The broken-out dataset and provenance requirements should be satisfied rather than bypassing the original checks.
+
+## 5. The December additions (rounds 16–20)
+The December entries add round 17's calendar features, round 18's XGBoost family and a back-to-school correction layer to the
+model above. **Their code isn't in `pipeline/` yet.** It ran in a separate research workspace. Each round's rules, inputs,
+checks and results are written up in `docs/r16/` to `docs/r20_cat/`, and `docs/r18_xgb/spec_D.json` lists the members of the
+final entry. Until that code is added, the December result can be checked from its records but not retrained from this repo.

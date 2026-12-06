@@ -67,9 +67,15 @@ def check() -> dict[str, float]:
     if not private < winner or not private < 0.1 or record["post_deadline_unranked"] is not True:
         raise ValueError("the headline result isn't supported")
     margin = round(winner - private, 5)
-    elapsed = datetime.fromisoformat(last["submitted_utc"]) - datetime.fromisoformat(first["submitted_utc"])
+    # The November sprint: first entry to the first sub-0.10 entry (December entries have no recorded times yet).
+    november = record["november_best"]
+    nov_row = next(r for r in rows if r["ref"] == november["ref"])
+    if float(nov_row["private_rmspe"]) != float(november["private"]):
+        raise ValueError("the November record and submission history differ")
+    elapsed = datetime.fromisoformat(nov_row["submitted_utc"]) - datetime.fromisoformat(first["submitted_utc"])
     hours, minutes = divmod(int(elapsed.total_seconds()) // 60, 60)
     claims = (f"{private:.5f}", f"{winner:.5f}", f"{float(first['private_rmspe']):.5f}", f"{margin:.5f}",
+              f"{float(november['private']):.5f}",
               f"{100 * margin / winner:.2f}%", f"{hours} hours {minutes} minutes", f"{len(rows)} late entries",
               "late, unranked", "actual weather")
     text = " ".join(readme.replace("*", "").replace(">", " ").split())

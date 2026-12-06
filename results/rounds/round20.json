@@ -1,0 +1,14 @@
+{
+ "round": 20,
+ "date": "2026-12-06",
+ "metric_note": "Gain = level-held drop in mean clean validation RMSPE against this round's baseline (positive = better). Full rules and results: docs/r20_cat/PREREG.md.",
+ "results": {
+  "catboost": {
+   "mean_gain": 0.0003424189147716375,
+   "PASS": false,
+   "used": false,
+   "raw_gain": 0.00015,
+   "note": "Third tree family; failed the reseed-null threshold (0.00045)"
+  }
+ }
+}

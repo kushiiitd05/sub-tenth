@@ -1,22 +1,22 @@
 # Delivery status
 
-Checked 30 Nov 2026. The repository is private, as planned. Changing its visibility or posting the video elsewhere is a
+Checked 30 Nov 2026; updated 6 Dec 2026 for the December entries. The repository is private, as planned. Changing its visibility or posting the video elsewhere is a
 separate decision.
 
 | Deliverable | Status and evidence |
 |---|---|
 | Project story | README starts with the internship test, without naming a company or disclosing the test |
-| Final result | `results/kaggle_evaluation.json`: private RMSPE 0.09983; late, unranked, actual-weather hindsight |
-| Submission trajectory | Seven entries, six different forecast files; `results/submissions.csv` and `assets/journey.png` |
-| Experiment record | All 29 documented arms match their saved summaries; six passed their stated rules |
+| Final result | `results/kaggle_evaluation.json`: private RMSPE 0.09571 (Dec 2026; November best 0.09983 kept in `november_best`); late, unranked, actual-weather hindsight |
+| Submission trajectory | Twelve entries, eleven different forecast files; `results/submissions.csv` and `assets/journey.png`. December submission times are filled in from the Kaggle CLI |
+| Experiment record | All 40 documented arms match their saved summaries; ten passed their stated rules. December rules and results: `docs/r16/` to `docs/r20_cat/` |
 | Three charts | `assets/journey.png`, `assets/experiments.png`, `assets/weather.png`; generated from saved records by `tools/make_chart.py` |
 | Sources | `docs/REFERENCES.md` credits the winner's write-up, entity embeddings, the network description and external data |
-| Video | `assets/sub-tenth.mp4`: 1920 × 1080, H.264/AAC, 30 fps, 23 seconds, 690 video frames |
-| Audio | Decoded mean volume −17.1 dBFS; peak −1.5 dBFS. No sample clipping detected |
+| Video | `assets/sub-tenth.mp4`: 1920 × 1080, H.264/AAC, 30 fps, 25 seconds, 750 video frames |
+| Audio | Decoded mean volume −16.6 dBFS; peak −1.5 dBFS. No sample clipping detected |
 | Poster | `assets/video-cover.jpg`; the settled final score and its comparison conditions are also shown in frame zero |
 | Share text | `docs/SHARE_COPY.md`; draft only |
 | Privacy review | No infrastructure identifiers or private machine paths found in tracked text; licence uses the public account name |
-| Local checks | `python verify.py` and all four existing `unittest` cases pass |
+| Local checks | `python verify.py` and all four `unittest` cases pass (6 Dec 2026) |
 | Automation | `.github/workflows/verify.yml` runs both checks on pushes and pull requests |
 
 ## Reproduction scope
