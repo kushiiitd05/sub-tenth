@@ -139,3 +139,39 @@ new checks.
   `to_mac/` is modified. No git push. No server hostnames or addresses in any committed file.
 
 ## Appendix (entries added after scoring; nothing above changes)
+
+### Scoring result (2026-12-06 ~11:50): R20c FAILS the pre-registered rule
+All 36 window fits finished (1,561–1,978 s each on the last window). The orchestrating session was stopped on 5 Dec, and
+the detached workers ran to completion. Scoring was run on 6 Dec with `code/score20.py score` (`logs/score20.log`,
+`results/score20_r20c.json`). The baseline reproduces the R18x arm exactly.
+
+| | 06-13 | 07-31 | 09-17 | 01-20 | 03-09 | 04-26 | mean | t_win |
+|---|---|---|---|---|---|---|---|---|
+| R20c, level-held | +0.00034 | +0.00006 | +0.00026 | −0.00001 | +0.00086 | +0.00054 | +0.00034 | 2.61 |
+| R20c, raw | +0.00030 | −0.00008 | +0.00025 | −0.00045 | +0.00020 | +0.00067 | +0.00015 | 0.96 |
+| Null, level-held | −0.00019 | −0.00020 | −0.00025 | −0.00026 | −0.00045 | −0.00024 | −0.00026 | – |
+
+**Checks (level-held):**
+1. pass (t 2.61);
+2. **FAIL**: 0.00034 < threshold 0.00045, i.e. |null mean| 0.00026 + 2 × null SD 0.00009;
+3. pass (+0.00006);
+4. pass (all-store +0.00067);
+5. pass (near-closure arm +0.00340 vs null −0.00064).
+
+Verdict FAIL. No final retrain, and no candidate E.
+
+**Diagnostics (cannot change the verdict):**
+- Arm minus null per window: +0.00061, t 3.74, 6/6 positive. The null mean is negative partly because it dilutes the
+  XGBoost family from 1/2 to 1/3; noted, not acted on.
+- Raw (the Kaggle metric) is weak: +0.00015, t 0.96, and negative on the season-matched 2014-07-31 window.
+- CatBoost alone has clean RMSPE 0.09779, between LightGBM (0.09842) and XGBoost (0.09648). Log-error correlation is
+  0.957 with LightGBM and 0.962 with XGBoost, the most diverse family yet.
+- But it is worse on back-to-school rows: Schleswig-Holstein BTS −0.0032 level-held, −0.0040 raw.
+- **Layer diagnostic** (`logs/diag20_bts2.log`), with C's layer on both, E-analogue vs D-analogue: +0.00025 (2014-07-31)
+  and +0.00026 (2014-09-17). The null gives −0.00010 and −0.00033. For comparison, D's analogue was +0.00037 and +0.00127
+  and realised +0.00085 on private.
+- **Near-closure** (`logs/diag20_near.log`): CatBoost is the best family on those 545 rows (RMSPE 0.4580), and the R20c
+  blend scores 0.4667 vs the baseline's 0.4707.
+
+**Decision:** D (private 0.09571) stays final. The rule is not revised after the fact this time: the raw evidence is
+weak, and expected private gain is about +0.0002, too small to justify another look at the private leaderboard.
