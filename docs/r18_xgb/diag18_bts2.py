@@ -3,7 +3,7 @@ R18x blend (R17 LGB + XGB trees)? Same layer settings and 2013 history as bts_fi
 Compares clean-row raw RMSPE for base (R17 blend), arm (R18x), null (12 LGB), each with and without the layer."""
 import sys
 import numpy as np, pandas as pd
-F2 = '/home/manjot23309/kush_work/improve_2026-12-04/runs/forensics2'
+F2 = 'runs/forensics2'
 sys.path.insert(0, F2)
 from lib2 import load_r17_frames, rm, ROOT  # noqa: E402
 exec(open(F2 + '/bts_common.py').read())

@@ -19,7 +19,7 @@ file has been opened, read or scored when this file is committed.** The scorer o
   - xgboost 2.1.4 was installed with `--no-deps`.
   - numpy 2.5.5, pandas 3.1.1, lightgbm 4.7.0 and scipy are the rossmann_v2 packages, reached through a `.pth` file.
     `--system-site-packages` would have exposed `/usr`'s packages, not the venv's.
-  - Round 13's xgboost version was not recorded (it ran on vinayak).
+  - Round 13's xgboost version was not recorded (it ran on another machine).
 
 **How much a PASS means.** All six windows have been used 24-33 times (R17 added one more use). XGBoost itself was scored on these same
 windows in round 13 (on the round-12 features):

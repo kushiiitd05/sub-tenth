@@ -1,0 +1,16 @@
+{
+ "round": 17,
+ "date": "2026-12-05",
+ "metric_note": "Gain = level-held drop in mean clean validation RMSPE against this round's baseline (positive = better). Full rules and results: docs/r17/PREREG.md.",
+ "results": {
+  "calendar": {
+   "mean_gain": 0.0017677221179514928,
+   "PASS": true,
+   "used": true,
+   "window_t": 4.06,
+   "windows_improved": 6,
+   "raw_gain": 0.0016149513085435344,
+   "note": "Summer-holiday timing, payday and closure counters inside the trees"
+  }
+ }
+}

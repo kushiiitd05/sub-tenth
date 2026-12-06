@@ -1,14 +1,22 @@
 {
-  "ref": "59122336",
+  "ref": "59374821",
   "status": "COMPLETE",
-  "submitted_at_utc": "2026-11-29 20:57:55.753000",
-  "public": 0.09148,
-  "private": 0.09983,
+  "submitted_at_utc": null,
+  "public": 0.08841,
+  "private": 0.09571,
   "historic_private_winner": 0.10021,
-  "absolute_margin_vs_historic_winner": 0.00038,
-  "candidate_sha256": "cc30a2f7d119d8028270dc3f4b508532fc05ca0fca1f1fa8b33945abbed8cdde",
+  "absolute_margin_vs_historic_winner": 0.0045,
+  "candidate_sha256": "0314183ba5d81259316d963d5910e643dc32ff3fd5ab312d2bec3ff1c26a8dcd",
   "post_deadline_unranked": true,
   "weather": "Realised hindsight; not an operational forecast",
   "comparison_scope": "Historical 2015 private winning score, not a verified current global record",
-  "submission_entries": 7
+  "submission_entries": 12,
+  "november_best": {
+    "ref": "59122336",
+    "submitted_at_utc": "2026-11-29 20:57:55.753000",
+    "public": 0.09148,
+    "private": 0.09983,
+    "candidate_sha256": "cc30a2f7d119d8028270dc3f4b508532fc05ca0fca1f1fa8b33945abbed8cdde"
+  },
+  "december_note": "Five December late entries; every private score was seen before the next choice. The XGBoost family in this entry failed one preset guard that was revised after its validation scores were seen, and the back-to-school layer was chosen from about 15 variants on one window."
 }

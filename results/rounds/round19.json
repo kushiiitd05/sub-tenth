@@ -1,0 +1,19 @@
+{
+ "round": 19,
+ "date": "2026-12-05",
+ "metric_note": "Gain = level-held drop in mean clean validation RMSPE against this round's baseline (positive = better). Full rules and results: docs/r19/PREREG.md.",
+ "results": {
+  "bts": {
+   "mean_gain": 0.0005264758607479852,
+   "PASS": true,
+   "used": false,
+   "note": "Back-to-school v2 inside the trees; qualified and was retrained, but with the correction layer on top it tied the layer-only entry, so it was not submitted"
+  },
+  "bts_b": {
+   "mean_gain": 0.0005517141459840114,
+   "PASS": true,
+   "used": false,
+   "note": "Second variant; qualified, not chosen"
+  }
+ }
+}
