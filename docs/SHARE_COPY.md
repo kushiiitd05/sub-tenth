@@ -6,4 +6,4 @@ December gain came from finding where the model was wrong (the back-to-school ru
 late, unranked entry that uses actual weather (hindsight), and I saw every private score along the way; the repo shows the
 whole story, failures included: https://github.com/kushiiitd05/sub-tenth
 
-Video: [`assets/sub-tenth.mp4`](../assets/sub-tenth.mp4). The repository is private; this is draft copy, not a published post.
+Video: [`assets/sub-tenth-explainer.mp4`](../assets/sub-tenth-explainer.mp4), or the short [`assets/sub-tenth.mp4`](../assets/sub-tenth.mp4). This is draft copy, not a published post.
