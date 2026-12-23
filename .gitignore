@@ -6,3 +6,4 @@ pipeline/external/
 brag-output*/
 *.pkl
 .venv/
+videos/
