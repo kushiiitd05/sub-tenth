@@ -1,6 +1,6 @@
 # Delivery status
 
-Checked 30 Nov 2026; updated 6 Dec 2026 for the December entries. The repository is private, as planned. Changing its visibility or posting the video elsewhere is a
+Checked 30 Nov 2026; updated 6 Dec 2026 for the December entries. Explainer added 23 Dec 2026. The repository is public. Posting the video elsewhere is a
 separate decision.
 
 | Deliverable | Status and evidence |
@@ -11,6 +11,7 @@ separate decision.
 | Experiment record | All 40 documented arms match their saved summaries; ten passed their stated rules. December rules and results: `docs/r16/` to `docs/r20_cat/` |
 | Three charts | `assets/journey.png`, `assets/experiments.png`, `assets/weather.png`; generated from saved records by `tools/make_chart.py` |
 | Sources | `docs/REFERENCES.md` credits the winner's write-up, entity embeddings, the network description and external data |
+| Explainer | `assets/sub-tenth-explainer.mp4`: 1080 × 1080, H.264/AAC, 30 fps, 79 seconds, AI narration; full-quality 1:1 and 9:16 files stay local in `videos/` |
 | Video | `assets/sub-tenth.mp4`: 1920 × 1080, H.264/AAC, 30 fps, 25 seconds, 750 video frames |
 | Audio | Decoded mean volume −16.6 dBFS; peak −1.5 dBFS. No sample clipping detected |
 | Poster | `assets/video-cover.jpg`; the settled final score and its comparison conditions are also shown in frame zero |
