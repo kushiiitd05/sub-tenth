@@ -24,7 +24,7 @@
 > I made 12 late entries and saw every private score. In December those scores influenced what I tried next, so part of
 > the December gain may be tuned to the leaderboard ([details](#december-down-to-009571)).
 
-<p align="center"><a href="assets/sub-tenth.mp4"><img src="assets/video-cover.jpg" alt="Watch the Sub-Tenth video" width="640"></a><br><sub>▶ Watch the video</sub></p>
+<p align="center"><a href="assets/sub-tenth-explainer.mp4"><img src="assets/explainer-cover.jpg" alt="Watch the Sub-Tenth explainer" width="480"></a><br><sub>▶ Watch the explainer (79 s, AI voice) · <a href="assets/sub-tenth.mp4">25-second version</a></sub></p>
 
 ## The story
 
@@ -173,7 +173,8 @@ checks after every push. To retrain the models, see **[docs/REPRODUCE.md](docs/R
 | `docs/r16/` to `docs/r20_cat/` | December rules, written before each round was scored, with results appended |
 | `verify.py`, `tests/` | Checks for the claims and records |
 | `tools/make_chart.py` | Draws all three charts from the saved records |
-| `assets/sub-tenth.mp4`, `docs/SHARE_COPY.md` | The short video and draft share text |
+| `assets/sub-tenth-explainer.mp4` | The 79-second explainer: data, mistake, fixes, model, limits |
+| `assets/sub-tenth.mp4`, `docs/SHARE_COPY.md` | The 25-second video and draft share text |
 | `docs/DELIVERY.md` | Completed deliverables, verification results and the reproduction boundary |
 
 Kaggle's data, trained models and forecast files aren't included.
